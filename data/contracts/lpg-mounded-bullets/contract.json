@@ -1,0 +1,15 @@
+{
+  "name": "LPG storage facility — three mounded bullets",
+  "ownerName": "Owner (fictional PSU)",
+  "contractPrice": 2500000000,
+  "currency": "INR",
+  "loaDate": "2027-01-15",
+  "documents": [
+    { "kind": "conditions", "title": "Special Conditions of Contract", "file": "conditions.txt" },
+    { "kind": "corrigendum", "title": "Corrigendum No. 2", "file": "corrigendum-2.txt" }
+  ],
+  "assumptions": [
+    "Contract price ₹250 crore (not given in the tender excerpt; same assumption as Parts 1 and 2).",
+    "LOA date 15 Jan 2027 (made up, so key dates can be shown)."
+  ]
+}

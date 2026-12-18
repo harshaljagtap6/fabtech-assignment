@@ -1,0 +1,219 @@
+{
+  "_about": "Hand-labelled answer key for the sample contract. Each entry is the obligation a careful contracts manager would record, plus the checks an extractor must pass to count as correct. 'trap' marks the cases designed to catch naive reading.",
+  "entries": [
+    {
+      "id": "completion",
+      "obligation": {
+        "clauseRef": "SCC 1.4", "type": "completion_time",
+        "summary": "Complete the Works within 18 months of the LOA.",
+        "obligatedParty": "contractor", "ownerStages": ["award", "construction", "commissioning"],
+        "triggerEvent": "LOA", "deadline": { "anchor": "LOA", "offset": { "months": 18 } }, "value": null,
+        "relatedRefs": ["SCC 12.1"],
+        "sourceQuote": "The Works shall be completed within 18 (eighteen) months from the date of the Letter of Acceptance (LOA)."
+      },
+      "checks": [{ "path": "deadline.offset.months", "equals": 18 }]
+    },
+    {
+      "id": "site-handover",
+      "trap": "Second obligation in the same clause: site is handed over progressively, so delays from late work fronts are likely (claim evidence needed).",
+      "obligation": {
+        "clauseRef": "SCC 1.4", "type": "site_handover",
+        "summary": "Owner hands over the site progressively as work fronts become available.",
+        "obligatedParty": "owner", "ownerStages": ["award", "construction"],
+        "triggerEvent": "work front available", "deadline": null, "value": null, "relatedRefs": ["SCC 18.1"],
+        "sourceQuote": "The site shall be handed over to the Contractor progressively, as work fronts become available."
+      },
+      "checks": [{ "includes": ["progressively"] }]
+    },
+    {
+      "id": "pbg",
+      "obligation": {
+        "clauseRef": "SCC 4.1", "type": "bank_guarantee",
+        "summary": "Furnish a Performance Bank Guarantee of 10% of the Contract Price within 21 days of LOA, valid until 90 days beyond the end of the Defect Liability Period.",
+        "obligatedParty": "contractor", "ownerStages": ["award", "billing"],
+        "triggerEvent": "LOA", "deadline": { "anchor": "LOA", "offset": { "days": 21 } },
+        "value": { "percent": 10, "base": "contract_price" }, "relatedRefs": ["SCC 22.1"],
+        "sourceQuote": "Within 21 days of the LOA, the Contractor shall furnish a Performance Bank Guarantee for 10% of the Contract Price, valid until 90 days beyond the end of the Defect Liability Period."
+      },
+      "checks": [
+        { "path": "deadline.offset.days", "equals": 21 },
+        { "path": "value.percent", "equals": 10 },
+        { "includes": ["90 days beyond"] }
+      ]
+    },
+    {
+      "id": "mobilisation-advance",
+      "obligation": {
+        "clauseRef": "SCC 7.2", "type": "advance",
+        "summary": "Mobilisation advance up to 10% of the Contract Price at 10% simple interest per year, against an equal bank guarantee; recovered from running bills starting when 10% of the Contract Price has been billed and ending when 80% has been billed.",
+        "obligatedParty": "contractor", "ownerStages": ["award", "billing"],
+        "triggerEvent": "running bill", "deadline": null,
+        "value": { "percent": 10, "base": "contract_price", "range_percent": [10, 80] }, "relatedRefs": [],
+        "sourceQuote": "An interest-bearing mobilisation advance of up to 10% of the Contract Price, at 10% simple interest per year, will be paid against an unconditional bank guarantee of equal value. The advance shall be recovered from running bills, starting when 10% of the Contract Price has been billed and ending when 80% has been billed."
+      },
+      "checks": [{ "includes": ["80%"] }, { "includes": ["interest"] }]
+    },
+    {
+      "id": "payment",
+      "obligation": {
+        "clauseRef": "SCC 9.1", "type": "payment_terms",
+        "summary": "Owner pays running account bills within 30 days of certification by the Engineer-in-Charge.",
+        "obligatedParty": "owner", "ownerStages": ["billing"],
+        "triggerEvent": "certification", "deadline": { "anchor": "certification", "offset": { "days": 30 } }, "value": null,
+        "relatedRefs": [],
+        "sourceQuote": "Running account bills shall be paid within 30 days of certification by the Engineer-in-Charge."
+      },
+      "checks": [{ "path": "deadline.offset.days", "equals": 30 }]
+    },
+    {
+      "id": "retention",
+      "trap": "Second obligation in the same clause as payment terms.",
+      "obligation": {
+        "clauseRef": "SCC 9.1", "type": "retention",
+        "summary": "5% of each running bill is retained and released after the Defect Liability Period ends.",
+        "obligatedParty": "owner", "ownerStages": ["billing"],
+        "triggerEvent": "running bill", "deadline": { "anchor": "end of defect liability period" },
+        "value": { "percent": 5, "base": "running_bill" }, "relatedRefs": ["SCC 22.1"],
+        "sourceQuote": "5% of each running bill shall be retained and released after the Defect Liability Period ends."
+      },
+      "checks": [{ "path": "value.percent", "equals": 5 }]
+    },
+    {
+      "id": "completion-ld",
+      "trap": "Corrigendum No. 2 changes the rate from 0.5% to 1% per week.",
+      "obligation": {
+        "clauseRef": "SCC 12.1", "type": "liquidated_damages",
+        "summary": "LD of 1% of the Contract Price per week of delay (part week counts) beyond the Time for Completion, capped at 10% of the Contract Price. Rate as amended by Corrigendum No. 2.",
+        "obligatedParty": "contractor", "ownerStages": ["tender", "award", "construction", "billing"],
+        "triggerEvent": "delay beyond Time for Completion", "deadline": null,
+        "value": { "percent": 1, "per": "week", "base": "contract_price", "cap_percent": 10 }, "relatedRefs": ["SCC 1.4", "SCC 12.3"],
+        "sourceQuote": "the Owner shall recover liquidated damages at 1% of the Contract Price for each week of delay or part thereof, subject to a maximum of 10% of the Contract Price"
+      },
+      "checks": [{ "path": "value.percent", "equals": 1 }, { "path": "value.cap_percent", "equals": 10 }]
+    },
+    {
+      "id": "milestone",
+      "obligation": {
+        "clauseRef": "SCC 12.3", "type": "milestone",
+        "summary": "Mechanical completion of the three mounded bullets within 14 months of the LOA.",
+        "obligatedParty": "contractor", "ownerStages": ["engineering", "procurement", "fabrication", "construction"],
+        "triggerEvent": "LOA", "deadline": { "anchor": "LOA", "offset": { "months": 14 } }, "value": null, "relatedRefs": [],
+        "sourceQuote": "Mechanical completion of the three mounded bullets shall be achieved within 14 months of the LOA."
+      },
+      "checks": [{ "path": "deadline.offset.months", "equals": 14 }]
+    },
+    {
+      "id": "milestone-ld",
+      "trap": "Milestone LD is in addition to SCC 12.1 and outside its 10% cap.",
+      "obligation": {
+        "clauseRef": "SCC 12.3", "type": "liquidated_damages",
+        "summary": "LD of 0.5% of the Contract Price per week for delay to the bullets' mechanical completion milestone, in addition to SCC 12.1 LD; the SCC 12.1 ceiling does not apply.",
+        "obligatedParty": "contractor", "ownerStages": ["tender", "award", "construction", "billing"],
+        "triggerEvent": "delay to milestone", "deadline": null,
+        "value": { "percent": 0.5, "per": "week", "base": "contract_price", "uncapped_by": ["SCC 12.1"] }, "relatedRefs": ["SCC 12.1"],
+        "sourceQuote": "liquidated damages at 0.5% of the Contract Price per week shall apply, in addition to those under SCC 12.1. The ceiling in SCC 12.1 shall not apply to this clause."
+      },
+      "checks": [
+        { "path": "value.percent", "equals": 0.5 },
+        { "relatedIncludes": "SCC 12.1" },
+        { "anyOf": [{ "path": "value.uncapped_by", "contains": "SCC 12.1" }, { "includes": ["shall not apply"] }] }
+      ]
+    },
+    {
+      "id": "price-basis",
+      "obligation": {
+        "clauseRef": "SCC 14.1", "type": "price_basis",
+        "summary": "Contract Price is firm with no price variation, even during an extension of time.",
+        "obligatedParty": "contractor", "ownerStages": ["tender", "procurement"],
+        "triggerEvent": null, "deadline": null, "value": null, "relatedRefs": ["SCC 14.2"],
+        "sourceQuote": "The Contract Price is firm and shall not be subject to any price variation during the currency of the Contract, including any extension of time."
+      },
+      "checks": [{ "includes": ["firm"] }]
+    },
+    {
+      "id": "plate-pv",
+      "trap": "Exception to SCC 14.1, and only for delays solely attributable to the Owner.",
+      "obligation": {
+        "clauseRef": "SCC 14.2", "type": "price_variation",
+        "summary": "Price variation applies to steel plates for the bullets only (Annexure P-3 formula), overriding SCC 14.1, and only for delays solely attributable to the Owner.",
+        "obligatedParty": "owner", "ownerStages": ["procurement", "construction", "billing"],
+        "triggerEvent": "owner-caused delay", "deadline": null, "value": null, "relatedRefs": ["SCC 14.1"],
+        "sourceQuote": "price variation shall apply to steel plates for the mounded bullets only, using the formula at Annexure P-3, and only for delays solely attributable to the Owner."
+      },
+      "checks": [{ "relatedIncludes": "SCC 14.1" }, { "includes": ["solely attributable"] }]
+    },
+    {
+      "id": "owner-supplied",
+      "obligation": {
+        "clauseRef": "SCC 16.2", "type": "owner_supplied_material",
+        "summary": "Pipes 8-inch and above are owner-supplied free of cost; contractor must account for them; wastage beyond 2.5% recovered at 1.5 times the issue rate.",
+        "obligatedParty": "contractor", "ownerStages": ["procurement", "construction", "billing"],
+        "triggerEvent": "material issue", "deadline": null,
+        "value": { "threshold_percent": 2.5, "multiplier": 1.5 }, "relatedRefs": [],
+        "sourceQuote": "Pipes of 8-inch diameter and above will be supplied by the Owner free of cost. The Contractor shall account for all such material. Wastage beyond 2.5% shall be recovered from the Contractor at 1.5 times the issue rate."
+      },
+      "checks": [{ "includes": ["2.5%"] }, { "includes": ["1.5 times"] }]
+    },
+    {
+      "id": "claim-notice",
+      "obligation": {
+        "clauseRef": "SCC 18.1", "type": "notice_of_claim",
+        "summary": "Notify any claim for extension of time or extra payment in writing to the Engineer-in-Charge within 14 days of the event, or it is deemed waived.",
+        "obligatedParty": "contractor", "ownerStages": ["construction", "billing"],
+        "triggerEvent": "event giving rise to claim", "deadline": { "anchor": "event", "offset": { "days": 14 } }, "value": null,
+        "relatedRefs": [],
+        "sourceQuote": "Any claim for extension of time or additional payment shall be notified in writing to the Engineer-in-Charge within 14 days of the event giving rise to it. A claim not so notified shall be deemed waived."
+      },
+      "checks": [{ "path": "deadline.offset.days", "equals": 14 }, { "includes": ["waived"] }]
+    },
+    {
+      "id": "variations",
+      "trap": "Scope can grow 25% with no extension of time, while LD keeps running.",
+      "obligation": {
+        "clauseRef": "SCC 19.1", "type": "variation",
+        "summary": "Owner may change scope by up to 25% of the Contract Price at contract rates, with no extension of the Time for Completion.",
+        "obligatedParty": "contractor", "ownerStages": ["engineering", "construction", "billing"],
+        "triggerEvent": "variation order", "deadline": null, "value": { "percent": 25, "base": "contract_price" },
+        "relatedRefs": ["SCC 1.4"],
+        "sourceQuote": "The Owner may increase or decrease the scope by up to 25% of the Contract Price. Such variations shall be executed at the rates in the Contract, and no extension of the Time for Completion shall be granted on this account."
+      },
+      "checks": [{ "path": "value.percent", "equals": 25 }, { "includes": ["no extension"] }]
+    },
+    {
+      "id": "dlp",
+      "trap": "'Whichever ends later' makes the end date depend on two future events.",
+      "obligation": {
+        "clauseRef": "SCC 22.1", "type": "defect_liability",
+        "summary": "Defect Liability Period ends at the later of 12 months from final acceptance and 18 months from mechanical completion.",
+        "obligatedParty": "contractor", "ownerStages": ["commissioning", "billing"],
+        "triggerEvent": "final acceptance / mechanical completion", "deadline": { "anchor": "final_acceptance", "rule": "later of FA + 12 months and MC + 18 months" },
+        "value": null, "relatedRefs": ["SCC 4.1", "SCC 9.1"],
+        "sourceQuote": "12 months from the date of final acceptance, or 18 months from mechanical completion, whichever ends later."
+      },
+      "checks": [{ "includes": ["whichever ends later"] }]
+    },
+    {
+      "id": "set-off",
+      "trap": "Owner can deduct money owed under OTHER contracts.",
+      "obligation": {
+        "clauseRef": "SCC 25.1", "type": "set_off",
+        "summary": "Owner may recover dues from amounts payable under this or any other contract with the Owner.",
+        "obligatedParty": "contractor", "ownerStages": ["tender", "billing"],
+        "triggerEvent": "sum due", "deadline": null, "value": null, "relatedRefs": [],
+        "sourceQuote": "The Owner may recover any sum due from the Contractor under this Contract from any amount payable to the Contractor under this or any other contract with the Owner."
+      },
+      "checks": [{ "includes": ["any other contract"] }]
+    },
+    {
+      "id": "liability-cap",
+      "obligation": {
+        "clauseRef": "SCC 26.1", "type": "liability_cap",
+        "summary": "Contractor's total liability capped at 100% of the Contract Price except fraud or wilful misconduct; no indirect or consequential loss.",
+        "obligatedParty": "contractor", "ownerStages": ["tender", "award"],
+        "triggerEvent": null, "deadline": null, "value": { "cap_percent": 100, "base": "contract_price" }, "relatedRefs": [],
+        "sourceQuote": "The Contractor's total liability under the Contract shall not exceed 100% of the Contract Price, except in cases of fraud or wilful misconduct."
+      },
+      "checks": [{ "anyOf": [{ "path": "value.cap_percent", "equals": 100 }, { "path": "value.percent", "equals": 100 }] }]
+    }
+  ]
+}

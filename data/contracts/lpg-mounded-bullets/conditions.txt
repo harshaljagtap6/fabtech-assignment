@@ -1,0 +1,30 @@
+Special Conditions of Contract (SCC) — LPG storage facility with three mounded bullets
+(Fictional sample from Appendix B of the take-home assignment.)
+
+SCC 1.4 Time for Completion. The Works shall be completed within 18 (eighteen) months from the date of the Letter of Acceptance (LOA). The site shall be handed over to the Contractor progressively, as work fronts become available.
+
+SCC 4.1 Performance Bank Guarantee. Within 21 days of the LOA, the Contractor shall furnish a Performance Bank Guarantee for 10% of the Contract Price, valid until 90 days beyond the end of the Defect Liability Period.
+
+SCC 7.2 Mobilisation Advance. An interest-bearing mobilisation advance of up to 10% of the Contract Price, at 10% simple interest per year, will be paid against an unconditional bank guarantee of equal value. The advance shall be recovered from running bills, starting when 10% of the Contract Price has been billed and ending when 80% has been billed.
+
+SCC 9.1 Terms of Payment. Running account bills shall be paid within 30 days of certification by the Engineer-in-Charge. 5% of each running bill shall be retained and released after the Defect Liability Period ends.
+
+SCC 12.1 Liquidated Damages. If the Contractor fails to complete the Works within the Time for Completion, the Owner shall recover liquidated damages at 0.5% of the Contract Price for each week of delay or part thereof, subject to a maximum of 10% of the Contract Price.
+
+SCC 12.3 Milestone Liquidated Damages. Mechanical completion of the three mounded bullets shall be achieved within 14 months of the LOA. For delay to this milestone, liquidated damages at 0.5% of the Contract Price per week shall apply, in addition to those under SCC 12.1. The ceiling in SCC 12.1 shall not apply to this clause.
+
+SCC 14.1 Price Basis. The Contract Price is firm and shall not be subject to any price variation during the currency of the Contract, including any extension of time.
+
+SCC 14.2 Price Variation for Plates. Notwithstanding SCC 14.1, price variation shall apply to steel plates for the mounded bullets only, using the formula at Annexure P-3, and only for delays solely attributable to the Owner.
+
+SCC 16.2 Owner-Supplied Material. Pipes of 8-inch diameter and above will be supplied by the Owner free of cost. The Contractor shall account for all such material. Wastage beyond 2.5% shall be recovered from the Contractor at 1.5 times the issue rate.
+
+SCC 18.1 Notice of Claims. Any claim for extension of time or additional payment shall be notified in writing to the Engineer-in-Charge within 14 days of the event giving rise to it. A claim not so notified shall be deemed waived.
+
+SCC 19.1 Variations. The Owner may increase or decrease the scope by up to 25% of the Contract Price. Such variations shall be executed at the rates in the Contract, and no extension of the Time for Completion shall be granted on this account.
+
+SCC 22.1 Defect Liability Period. 12 months from the date of final acceptance, or 18 months from mechanical completion, whichever ends later.
+
+SCC 25.1 Recovery of Dues. The Owner may recover any sum due from the Contractor under this Contract from any amount payable to the Contractor under this or any other contract with the Owner.
+
+SCC 26.1 Limitation of Liability. The Contractor's total liability under the Contract shall not exceed 100% of the Contract Price, except in cases of fraud or wilful misconduct. Neither party shall be liable for indirect or consequential loss.
