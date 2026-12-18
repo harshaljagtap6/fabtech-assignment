@@ -1,5 +1,9 @@
 # Contract obligations register (fabtech-assignment, Part 3)
 
+[![Watch the 90-second demo video](demo/demo-video.jpg)](demo/demo-video.mp4)
+
+**[▶ Watch the 90-second demo video](demo/demo-video.mp4)**: what each tab, field and action does, using the sample LPG contract.
+
 A working prototype of **Pick 1** from Part 2: it reads an EPC contract, turns every clause into structured obligations, links each one to the exact words it came from, and lets a contracts manager approve or reject each row. Only **approved** rows feed the calculators (key dates, LD exposure, claim notice deadlines, bill and wastage recoveries).
 
 The example is the fictional LPG storage contract with three mounded bullets (Appendix B), plus **Corrigendum No. 2**. All rupee figures assume a contract price of ₹250 crore and an LOA date of 15 Jan 2027, the same assumptions used in Parts 1 and 2.
